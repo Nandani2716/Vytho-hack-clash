@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aquasnap — Heatmap of India</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <img src="assets/images/logo.svg" alt="Aquasnap" class="logo"/>
+      <span class="brand-name">Aquasnap</span>
+    </div>
+    <nav>
+      <a href="index.html">Dashboard</a>
+      <a href="heatmap.html" class="active">Heatmap of India</a>
+      <a href="learn.html">Learn</a>
+      <a href="history.html">Your History</a>
+      <a href="login.html">Login</a>
+      <a href="signup.html">Signup</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="full-height">
+      <h1>India Microplastic Heatmap</h1>
+      <p>Community-sourced microplastic concentration levels by location. Darker markers indicate higher estimated concentration.</p>
+      <div id="map" class="map"></div>
+      <div class="card v" id="stateChoropleth">
+        <h3>Choropleth by State (avg concentration)</h3>
+        <p>Shaded states represent average concentration based on community tags.</p>
+      </div>
+      <div class="card v" id="stateSummary">
+        <h3>State Summary (avg concentration)</h3>
+        <div id="stateList">No data yet.</div>
+      </div>
+      <div class="legend">
+        <div><span class="dot safe"></span> Safe</div>
+        <div><span class="dot nearly"></span> Nearly Contains</div>
+        <div><span class="dot contains"></span> Contains</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Tag your results from Dashboard to improve the map.</span>
+  </footer>
+
+  <script src="js/heatmap.js"></script>
+</body>
+</html>

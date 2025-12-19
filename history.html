@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aquasnap — Your History</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <img src="assets/images/logo.svg" alt="Aquasnap" class="logo"/>
+      <span class="brand-name">Aquasnap</span>
+    </div>
+    <nav>
+      <a href="index.html">Dashboard</a>
+      <a href="heatmap.html">Heatmap of India</a>
+      <a href="learn.html">Learn</a>
+      <a href="history.html" class="active">Your History</a>
+      <a href="login.html">Login</a>
+      <a href="signup.html">Signup</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="full-height">
+      <h1>Your Test History</h1>
+      <p>Review your past analyses: source, location, result category, and estimated concentration. Data is stored locally on your device.</p>
+
+      <div id="historyList" class="history-list"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Test regularly and track improvements over time.</span>
+  </footer>
+
+  <script src="js/history.js"></script>
+</body>
+</html>

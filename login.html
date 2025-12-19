@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aquasnap — Login</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="auth">
+  <header class="site-header">
+    <div class="brand">
+      <img src="assets/images/logo.svg" alt="Aquasnap" class="logo"/>
+      <span class="brand-name">Aquasnap</span>
+    </div>
+    <nav>
+      <a href="index.html">Dashboard</a>
+      <a href="heatmap.html">Heatmap of India</a>
+      <a href="learn.html">Learn</a>
+      <a href="history.html">Your History</a>
+      <a href="login.html" class="active">Login</a>
+      <a href="signup.html">Signup</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="full-height center">
+      <div class="shape one"></div>
+      <div class="shape two"></div>
+      <div class="shape three"></div>
+      <div class="auth-hero">
+        <div class="intro">
+          <div class="brand" style="margin-bottom:8px">
+            <img src="assets/images/logo.svg" alt="Aquasnap" class="logo"/>
+            <span class="brand-name">Aquasnap</span>
+          </div>
+          <h1>Login</h1>
+          <p>Snap your water, see the truth — contribute to India’s microplastic map.</p>
+          <div class="auth-badges">
+            <span class="badge">Instant analysis</span>
+            <span class="badge">Heatmap tagging</span>
+            <span class="badge">Your test history</span>
+          </div>
+        </div>
+        <div class="auth-card">
+        <form id="loginForm" class="auth-form">
+          <input type="email" id="email" placeholder="Email" required />
+          <input type="password" id="password" placeholder="Password" required />
+          <button class="primary" type="submit">Login</button>
+        </form>
+        <p>New here? <a href="signup.html">Create an account</a></p>
+        <div id="loginMsg" class="meta"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Welcome back to Aquasnap.</span>
+  </footer>
+
+  <script src="js/login.js"></script>
+</body>
+</html>
