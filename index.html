@@ -1,161 +1,225 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Aquasnap — Microplastic Detector</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css" />
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <script>
-    // Use trained model served by the backend (set permanently)
-    window.AQUASNAP_MODEL_URL = '/models/microplastic/model.json';
-  </script>
-</head>
-<body>
-  <header class="site-header">
-    <div class="brand">
-      <img src="assets/images/logo.svg" alt="Aquasnap" class="logo"/>
-      <span class="brand-name">Aquasnap</span>
-    </div>
-    <nav>
-      <a href="index.html" class="active">Dashboard</a>
-      <a href="heatmap.html">Heatmap of India</a>
-      <a href="learn.html">Learn</a>
-      <a href="history.html">Your History</a>
-      <a href="login.html">Login</a>
-      <a href="signup.html">Signup</a>
-    </nav>
-  </header>
-
-  <main class="container">
-    <section class="hero full-height">
-      <div class="hero-intro">
-        <div class="badge-row">
-          <span class="badge">🔍 Detect Microplastics in 15 Minutes</span>
-        </div>
-        <h1 class="tagline">Your Water's <span class="accent">Health Guardian</span></h1>
-        <p class="sub">Test, track, and improve your water quality with AquaSnap. Join households making informed decisions about their drinking water.</p>
-        <div class="cta-row">
-          <a href="#upload" class="primary">Test Water Now →</a>
-          <a href="heatmap.html" class="secondary">View Dashboard</a>
-        </div>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Aquasnap — Microplastic Detector</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+      // Use trained model served by the backend (set permanently)
+      window.AQUASNAP_MODEL_URL = "/models/microplastic/model.json";
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="brand">
+        <img src="assets/images/logo.svg" alt="Aquasnap" class="logo" />
+        <span class="brand-name">Aquasnap</span>
       </div>
+      <nav>
+        <a href="index.html" class="active">Dashboard</a>
+        <a href="heatmap.html">Heatmap of India</a>
+        <a href="learn.html">Learn</a>
+        <a href="history.html">Your History</a>
+        <a href="login.html">Login</a>
+        <a href="signup.html">Signup</a>
+      </nav>
+    </header>
 
-      <div id="upload" class="upload-card">
-        <div class="upload-controls">
-          <input type="file" id="imageInput" accept="image/*" />
-          <select id="waterSource">
-            <option value="Tap">Tap</option>
-            <option value="RO">RO/Filtered</option>
-            <option value="Borewell">Borewell</option>
-            <option value="Lake">Lake/Pond</option>
-            <option value="River">River</option>
-            <option value="Other">Other</option>
-          </select>
-          <input type="text" id="location" placeholder="City, State (e.g., Pune, MH)" />
-          <button id="analyzeBtn" class="primary">Analyze Image</button>
-        </div>
-
-        <div class="howto">
-          <h3>How to use</h3>
-          <ol>
-            <li>Take a clear photo of your experiment result.</li>
-            <li>Ensure good lighting and minimal motion blur.</li>
-            <li>Upload the image and click "Analyze Image".</li>
-            <li>Review the result and charts; optionally tag to heatmap.</li>
-          </ol>
-        </div>
-      </div>
-
-      <div class="preview-grid">
-        <div class="image-preview">
-          <canvas id="previewCanvas"></canvas>
-        </div>
-        <div class="result-panel">
-          <h3>Result</h3>
-          <p id="resultText">No analysis yet. Upload an image to begin.</p>
-          <div class="charts">
-            <canvas id="pieChart"></canvas>
-            <canvas id="lineChart"></canvas>
+    <main class="container">
+      <section class="hero full-height">
+        <div class="hero-intro">
+          <div class="badge-row">
+            <span class="badge">🔍 Detect Microplastics in 15 Minutes</span>
           </div>
-          <div class="actions">
-            <button id="saveToHistory" class="secondary" disabled>Save to History</button>
-            <button id="tagHeatmap" class="secondary" disabled>Tag to India Heatmap</button>
+          <h1 class="tagline">
+            Your Water's <span class="accent">Health Guardian</span>
+          </h1>
+          <p class="sub">
+            Test, track, and improve your water quality with AquaSnap. Join
+            households making informed decisions about their drinking water.
+          </p>
+          <div class="cta-row">
+            <a href="#upload" class="primary">Test Water Now →</a>
+            <a href="heatmap.html" class="secondary">View Dashboard</a>
           </div>
         </div>
-      </div>
 
-      <section class="latest-result" aria-label="Latest Test Result">
-        <div class="result-card">
-          <div class="result-header">
-            <h2>Latest Test Result</h2>
-            <a class="view-all" href="history.html">View All →</a>
+        <div id="upload" class="upload-card">
+          <div class="upload-controls">
+            <input type="file" id="imageInput" accept="image/*" />
+            <select id="waterSource">
+              <option value="Tap">Tap</option>
+              <option value="RO">RO/Filtered</option>
+              <option value="Borewell">Borewell</option>
+              <option value="Lake">Lake/Pond</option>
+              <option value="River">River</option>
+              <option value="Other">Other</option>
+            </select>
+            <input
+              type="text"
+              id="location"
+              placeholder="City, State (e.g., Pune, MH)"
+            />
+            <button id="analyzeBtn" class="primary">Analyze Image</button>
           </div>
-          <div class="result-meta">Kitchen Tap • 2025-11-18</div>
-            <div class="result-meta" id="latestMeta">Kitchen Tap • 2025-11-18</div>
 
-          <div class="summary-cards">
-            <div class="summary-card status safe">
+          <div class="howto">
+            <h3>How to use</h3>
+            <ol>
+              <li>Take a clear photo of your experiment result.</li>
+              <li>Ensure good lighting and minimal motion blur.</li>
+              <li>Upload the image and click "Analyze Image".</li>
+              <li>Review the result and charts; optionally tag to heatmap.</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="preview-grid">
+          <div class="image-preview">
+            <div class="canvas-wrap">
+              <h4>Original Sample</h4>
+              <canvas id="previewCanvas"></canvas>
+            </div>
+            <div class="canvas-wrap">
+              <h4>Processed Detection Mask</h4>
+              <canvas id="processedCanvas"></canvas>
+            </div>
+          </div>
+          <div class="result-panel">
+            <h3>Result</h3>
+            <p id="resultText">No analysis yet. Upload an image to begin.</p>
+            <div id="analysisMeta" class="analysis-meta" aria-live="polite">
+              <div class="meta-item">
+                <span>Engine</span><strong id="metaEngine">-</strong>
+              </div>
+              <div class="meta-item">
+                <span>Confidence</span><strong id="metaConfidence">-</strong>
+              </div>
+              <div class="meta-item">
+                <span>Estimated Particles</span
+                ><strong id="metaParticles">-</strong>
+              </div>
+              <div class="meta-item">
+                <span>Particle Pixel Ratio</span
+                ><strong id="metaRatio">-</strong>
+              </div>
+            </div>
+            <div class="charts">
+              <canvas id="pieChart"></canvas>
+              <canvas id="lineChart"></canvas>
+            </div>
+            <div class="actions">
+              <button id="saveToHistory" class="secondary" disabled>
+                Save to History
+              </button>
+              <button id="tagHeatmap" class="secondary" disabled>
+                Tag to India Heatmap
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <section class="latest-result" aria-label="Latest Test Result">
+          <div class="result-card">
+            <div class="result-header">
+              <h2>Latest Test Result</h2>
+              <a class="view-all" href="history.html">View All →</a>
+            </div>
+            <div class="result-meta" id="latestMeta">
+              Kitchen Tap • 2025-11-18
+            </div>
+
+            <div class="summary-cards">
               <div class="summary-card status safe" id="latestStatusCard">
-              <div class="sc-icon">✔️</div>
-              <div class="sc-body">
+                <div class="sc-icon">✔️</div>
+                <div class="sc-body">
                   <div class="sc-title" id="latestStatusTitle">Safe</div>
-                <div class="sc-sub">Water Status</div>
-                  <div class="progress"><div class="bar" id="latestStatusBar" style="--p:100;"></div></div>
+                  <div class="sc-sub">Water Status</div>
+                  <div class="progress">
+                    <div
+                      class="bar"
+                      id="latestStatusBar"
+                      style="--p: 100"
+                    ></div>
+                  </div>
+                </div>
               </div>
-            </div>
 
-            <div class="summary-card particles" id="latestParticlesCard">
-              <div class="sc-body">
-                <div class="sc-big" id="latestParticlesValue">5</div>
-                <div class="sc-label">Particles Found</div>
-                <a class="sc-link" id="latestParticlesDetail">12 particles/ml</a>
-                <div class="progress"><div class="bar" id="latestParticlesBar" style="--p:20;"></div></div>
+              <div class="summary-card particles" id="latestParticlesCard">
+                <div class="sc-body">
+                  <div class="sc-big" id="latestParticlesValue">5</div>
+                  <div class="sc-label">Particles Found</div>
+                  <a class="sc-link" id="latestParticlesDetail"
+                    >12 particles/ml</a
+                  >
+                  <div class="progress">
+                    <div
+                      class="bar"
+                      id="latestParticlesBar"
+                      style="--p: 20"
+                    ></div>
+                  </div>
+                </div>
               </div>
-            </div>
 
-            <div class="summary-card tests" id="latestTestsCard">
-              <div class="sc-body">
-                <div class="sc-big" id="latestTestsValue">2/4</div>
-                <div class="sc-label">Tests Passed</div>
-                <a class="sc-link" id="latestTestsDetail">50% success rate</a>
-                <div class="progress"><div class="bar" id="latestTestsBar" style="--p:50;"></div></div>
+              <div class="summary-card tests" id="latestTestsCard">
+                <div class="sc-body">
+                  <div class="sc-big" id="latestTestsValue">2/4</div>
+                  <div class="sc-label">Tests Passed</div>
+                  <a class="sc-link" id="latestTestsDetail">50% success rate</a>
+                  <div class="progress">
+                    <div class="bar" id="latestTestsBar" style="--p: 50"></div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
-        </div>
+        </section>
+
+        <section class="feature-grid" aria-label="Quick Actions">
+          <div class="feature-card">
+            <div class="icon" aria-hidden="true">💧</div>
+            <h3>Community Map</h3>
+            <p>
+              View water quality data near you and contribute to the national
+              heatmap.
+            </p>
+            <a class="link" href="heatmap.html">Explore Map →</a>
+          </div>
+          <div class="feature-card">
+            <div class="icon" aria-hidden="true">🛡️</div>
+            <h3>Filter Recommendations</h3>
+            <p>
+              Get personalized water filter suggestions based on your test
+              results and needs.
+            </p>
+            <a class="link" href="learn.html">Find Filters →</a>
+          </div>
+          <div class="feature-card">
+            <div class="icon" aria-hidden="true">📈</div>
+            <h3>Learn & Improve</h3>
+            <p>
+              Understand microplastics and discover proven methods to reduce
+              contamination.
+            </p>
+            <a class="link" href="learn.html">Start Learning →</a>
+          </div>
+        </section>
       </section>
+    </main>
 
-      <section class="feature-grid" aria-label="Quick Actions">
-        <div class="feature-card">
-          <div class="icon" aria-hidden="true">💧</div>
-          <h3>Community Map</h3>
-          <p>View water quality data near you and contribute to the national heatmap.</p>
-          <a class="link" href="heatmap.html">Explore Map →</a>
-        </div>
-        <div class="feature-card">
-          <div class="icon" aria-hidden="true">🛡️</div>
-          <h3>Filter Recommendations</h3>
-          <p>Get personalized water filter suggestions based on your test results and needs.</p>
-          <a class="link" href="learn.html">Find Filters →</a>
-        </div>
-        <div class="feature-card">
-          <div class="icon" aria-hidden="true">📈</div>
-          <h3>Learn & Improve</h3>
-          <p>Understand microplastics and discover proven methods to reduce contamination.</p>
-          <a class="link" href="learn.html">Start Learning →</a>
-        </div>
-      </section>
-    </section>
-  </main>
+    <footer class="site-footer">
+      <span>Made with care for cleaner water.</span>
+    </footer>
 
-  <footer class="site-footer">
-    <span>Made with care for cleaner water.</span>
-  </footer>
-
-  <script type="module" src="js/app.js"></script>
-</body>
+    <script type="module" src="js/app.js"></script>
+  </body>
 </html>
